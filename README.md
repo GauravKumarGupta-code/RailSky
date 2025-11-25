@@ -136,8 +136,9 @@ The application uses a relational MySQL database with the following key tables:
 
 ## Usage Guide
 
-1.  **Log in as Admin** (`admin@railsky.com` / `admin123role`) to configure settings and view the dashboard.
+1.  **Log in as Admin** (`admin@railsky.com` / `admin123`) to configure settings and view the dashboard.
 2.  **Log in as Agent** (`mmt.agent@railsky.com` / `mmt123`) to post a new flight or train listing.
 3.  **Log in as Admin** again to **Approve** the new listing.
 4.  **Log in as Traveler** (`user@railsky.com` / `user123`) to search for the new route and book a ticket.
 5.  **View Ticket** in the "My Bookings" section.
+
