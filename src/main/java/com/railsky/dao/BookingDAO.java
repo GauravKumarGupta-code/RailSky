@@ -13,11 +13,34 @@ public class BookingDAO {
     public boolean createBooking(Booking booking) {
         String sql = "INSERT INTO bookings (traveler_id, listing_id, pnr, status) VALUES (?, ?, ?, ?)";
         try (Connection conn = DBConnection.getConnection();
-                PreparedStatement stmt = conn.prepareStatement(sql)) {
+                PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             stmt.setInt(1, booking.getTravelerId());
             stmt.setInt(2, booking.getListingId());
             stmt.setString(3, UUID.randomUUID().toString().substring(0, 8).toUpperCase()); // Generate PNR
-            stmt.setString(4, "CONFIRMED"); // Auto-confirm for now
+            stmt.setString(4, "PENDING"); // Default to PENDING for payment
+            int affectedRows = stmt.executeUpdate();
+            if (affectedRows > 0) {
+                try (ResultSet generatedKeys = stmt.getGeneratedKeys()) {
+                    if (generatedKeys.next()) {
+                        booking.setId(generatedKeys.getInt(1));
+                        return true;
+                    }
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
+
+    public boolean updatePaymentStatus(int bookingId, String status, String transactionId) {
+        String sql = "UPDATE bookings SET status = ? WHERE id = ?";
+        // Note: We might want to store transactionId in a separate column or table in
+        // the future
+        try (Connection conn = DBConnection.getConnection();
+                PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setString(1, status);
+            stmt.setInt(2, bookingId);
             return stmt.executeUpdate() > 0;
         } catch (SQLException e) {
             e.printStackTrace();

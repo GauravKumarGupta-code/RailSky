@@ -1,14 +1,13 @@
 package com.railsky.controller;
 
 import com.railsky.dao.ListingDAO;
-import com.railsky.dao.UserDAO;
+
 import com.railsky.model.Listing;
 import com.railsky.model.User;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.List;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;

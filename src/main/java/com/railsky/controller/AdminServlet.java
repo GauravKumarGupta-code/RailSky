@@ -6,7 +6,7 @@ import com.railsky.dao.UserDAO;
 import com.railsky.model.Listing;
 import com.railsky.model.Setting;
 import com.railsky.model.User;
-import com.google.gson.Gson;
+
 import java.io.IOException;
 import java.util.List;
 import javax.servlet.ServletException;
@@ -21,14 +21,13 @@ public class AdminServlet extends HttpServlet {
     private UserDAO userDAO;
     private ListingDAO listingDAO;
     private SettingDAO settingDAO;
-    private Gson gson;
 
     @Override
     public void init() {
         userDAO = new UserDAO();
         listingDAO = new ListingDAO();
         settingDAO = new SettingDAO();
-        gson = new Gson();
+
     }
 
     @Override

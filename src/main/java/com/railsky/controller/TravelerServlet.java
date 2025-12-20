@@ -97,7 +97,15 @@ public class TravelerServlet extends HttpServlet {
             booking.setListingId(listingId);
 
             if (bookingDAO.createBooking(booking)) {
-                resp.sendRedirect(req.getContextPath() + "/traveler/my-bookings?success=true");
+                // Fetch listing to get the price
+                Listing listing = listingDAO.getListingById(listingId);
+                if (listing != null) {
+                    resp.sendRedirect(req.getContextPath() + "/payment.jsp?bookingId=" + booking.getId() + "&amount="
+                            + listing.getPrice());
+                } else {
+                    // Fallback if listing not found (shouldn't happen)
+                    resp.sendRedirect(req.getContextPath() + "/traveler/my-bookings?success=true&payment=pending");
+                }
             } else {
                 resp.sendRedirect(req.getContextPath() + "/traveler/search?error=true");
             }

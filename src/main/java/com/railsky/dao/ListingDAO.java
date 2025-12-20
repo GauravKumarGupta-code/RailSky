@@ -87,6 +87,21 @@ public class ListingDAO {
         return false;
     }
 
+    public Listing getListingById(int id) {
+        String sql = "SELECT * FROM listings WHERE id = ?";
+        try (Connection conn = DBConnection.getConnection();
+                PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, id);
+            ResultSet rs = stmt.executeQuery();
+            if (rs.next()) {
+                return mapResultSetToListing(rs);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
     private Listing mapResultSetToListing(ResultSet rs) throws SQLException {
         Listing listing = new Listing();
         listing.setId(rs.getInt("id"));

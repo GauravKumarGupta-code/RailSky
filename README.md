@@ -33,6 +33,7 @@ Built with Java EE, this project demonstrates a scalable MVC architecture with a
 #### 3. Traveler (`TRAVELER`)
 -   **Smart Search**: Filter listings by source, destination, date, and travel type (Flight/Train).
 -   **Booking System**: Book tickets for active listings.
+-   **Secure Payments**: Integrated with **Kira Pay** for secure and seamless transactions.
 -   **Itinerary Management**: View booking history and download ticket details.
 -   **Interactive UI**: Experience a modern, responsive interface with glassmorphism effects.
 
@@ -52,7 +53,7 @@ The application uses a relational MySQL database with the following key tables:
 -   **`listings`**: Stores travel options created by agents. Includes fields for route, schedule, price, and status.
 -   **`bookings`**: Links travelers to listings, tracking booking status and PNR.
 -   **`settings`**: Key-value store for system-wide configurations.
--   **`messages`**: (Planned) For communication between users.
+-   **`messages`**: (Backend Ready) Stores communication between users.
 -   **`itineraries`**: Stores generated itinerary files.
 
 ## API Reference
@@ -61,6 +62,7 @@ The application uses a relational MySQL database with the following key tables:
 -   `POST /register`: Create a new user account.
 -   `POST /login`: Authenticate a user and create a session.
 -   `GET /logout`: Invalidate the session.
+-   `POST /api/payment/webhook`: Handle payment status updates from Kira Pay.
 
 ### Admin (`/admin/*`)
 -   `GET /dashboard`: View analytics.
@@ -92,6 +94,7 @@ The application uses a relational MySQL database with the following key tables:
 -   **Frontend**: HTML5, Vanilla CSS3 (Glassmorphism), JavaScript (ES6+).
 -   **Server**: Apache Tomcat 9 (Embedded via Cargo).
 -   **Libraries**: JSTL, Gson (JSON processing), MySQL Connector.
+-   **Payments**: Kira Pay SDK.
 
 ## Getting Started
 
@@ -136,9 +139,9 @@ The application uses a relational MySQL database with the following key tables:
 
 ## Usage Guide
 
-1.  **Log in as Admin** (`admin@railsky.com` / `admin123`) to configure settings and view the dashboard.
+1.  **Log in as Admin** (`admin@railsky.com` / `admin123role`) to configure settings and view the dashboard.
 2.  **Log in as Agent** (`mmt.agent@railsky.com` / `mmt123`) to post a new flight or train listing.
 3.  **Log in as Admin** again to **Approve** the new listing.
 4.  **Log in as Traveler** (`user@railsky.com` / `user123`) to search for the new route and book a ticket.
-5.  **View Ticket** in the "My Bookings" section.
-
+5.  **Complete Payment** using the secure Kira Pay interface.
+6.  **View Ticket** in the "My Bookings" section.
